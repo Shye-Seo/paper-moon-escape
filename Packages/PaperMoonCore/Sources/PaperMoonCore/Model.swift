@@ -2,17 +2,21 @@ import Foundation
 
 // MARK: - 식별자
 
-/// 본편 세 장면과, 본편을 깬 뒤에 열리는 보너스 장면 하나.
+/// 본편 다섯 장면과, 본편을 깬 뒤에 열리는 보너스 장면 하나.
 /// 저장 데이터에는 원시값(String)으로 기록된다.
 public enum StageID: String, Codable, CaseIterable, Hashable, Sendable {
     case attic
     case greenhouse
     case clocktower
-    /// 「비밀 다락방 지하실」 보너스 4장면.
+    /// 4장면 · 종이 우체국
+    case postOffice
+    /// 5장면 · 달 뒷면의 서재
+    case moonStudy
+    /// 「비밀 다락방 지하실」 보너스 6장면.
     case cellar
 
     /// 본편을 처음부터 끝까지 잇는 순서. 보너스 장면은 여기 들어가지 않는다.
-    public static let mainline: [StageID] = [.attic, .greenhouse, .clocktower]
+    public static let mainline: [StageID] = [.attic, .greenhouse, .clocktower, .postOffice, .moonStudy]
 
     public var isBonus: Bool { self == .cellar }
 }
@@ -34,6 +38,16 @@ public enum RoomID: String, Codable, CaseIterable, Hashable, Sendable {
     case cellarSteps
     case cellarPantry
     case cellarVault
+
+    // 4장면 · 종이 우체국
+    case postHall
+    case sortingLoft
+    case stampVault
+
+    // 5장면 · 달 뒷면의 서재
+    case moonShelf
+    case inkRoom
+    case finalWindow
 }
 
 /// 인벤토리에 담기는 모든 물건.
@@ -67,6 +81,22 @@ public enum ItemID: String, Codable, CaseIterable, Hashable, Sendable {
     case rustyHandle
     case paperBoat
     case vaultKey
+
+    // 4장면 · 종이 우체국
+    case letterBundle
+    case postmarkStamp
+    case sealedLetter
+    case postKey
+    case pigeonFeather
+
+    // 5장면 · 달 뒷면의 서재
+    case moonPage
+    case inkBottle
+    case starInk
+    case silverThread
+    case moonNeedle
+    case boundBook
+    case wholeMoon
 }
 
 /// 화면에서 만질 수 있는 모든 지점.
@@ -147,6 +177,31 @@ public enum HotspotID: String, Codable, CaseIterable, Hashable, Sendable {
     case vaultLedger
     case cellarSign
     case wineRack
+
+    // 4장면 · 종이 우체국
+    case mailCounter
+    case posterBoard
+    case postBell
+    case sortRack
+    case loftWindow
+    case inkStand
+    case postmarkGlass
+    case stampAlbum
+    case vaultDrawer
+    case moonStampFrame
+
+    // 5장면 · 달 뒷면의 서재
+    case readingTable
+    case bookSpine
+    case readingLamp
+    case threadSpool
+    case dialShelf
+    case inkPool
+    case dryQuill
+    case moonDesk
+    case lastWindow
+    case starChart
+    case lastLedger
 }
 
 /// 미니게임 퍼즐. 본편 세 가지에 종이접기·빛 투과 퍼즐과 보너스 장면 퍼즐이 더해진다.
@@ -164,8 +219,17 @@ public enum PuzzleID: String, Codable, CaseIterable, Hashable, Sendable {
     /// 보너스 장면 · 포도주 라벨의 찢긴 종이를 맞추고 기름등잔 빛으로 암호를 읽는다.
     case cellarVaultCode
 
+    /// 4장면 · 우편물을 색 순서대로 분류한다.
+    case letterSort
+    /// 4장면 · 봉인된 편지를 소인 도장으로 비춰 숨은 번호를 읽는다.
+    case postmarkCode
+    /// 5장면 · 별 지수 다이얼 세 개를 맞춘다.
+    case starIndex
+    /// 5장면 · 온전한 종이달을 마지막 모양으로 접는다.
+    case moonFold
+
     public var isOrigami: Bool {
-        self == .paperMoonOrigami || self == .cellarBoat
+        self == .paperMoonOrigami || self == .cellarBoat || self == .moonFold
     }
 }
 
@@ -192,6 +256,12 @@ public enum RoomArt: String, Codable, Hashable, Sendable {
     case cellarStairs
     case cellarPantry
     case cellarVault
+    case postHall
+    case sortingLoft
+    case stampVault
+    case moonShelf
+    case inkRoom
+    case finalWindow
 }
 
 // MARK: - 대사

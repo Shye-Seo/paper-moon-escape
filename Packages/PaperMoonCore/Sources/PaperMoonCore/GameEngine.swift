@@ -109,10 +109,15 @@ public final class GameEngine {
     }
 
     /// 2·3장면과 보너스 장면은 상품에 따라 잠긴다. 1장면은 언제나 열려 있다.
+    /// 본편 다섯 장면을 모두 걸었는지. 보너스 지하실과 놀이방의 문턱이다.
+    public var mainlineCleared: Bool {
+        StageID.mainline.allSatisfy { state.clearedStages.contains($0) }
+    }
+
     public func canEnter(stage id: StageID) -> Bool {
         guard let stage = world.stage(id) else { return false }
         if stage.isBonus {
-            guard state.clearedStages.contains(.clocktower) else { return false }
+            guard mainlineCleared else { return false }
             return entitlements.fullUnlock && entitlements.cellarChapter
         }
         guard let index = world.stages.firstIndex(where: { $0.id == id }) else { return false }
@@ -127,7 +132,7 @@ public final class GameEngine {
     public func lockReason(for id: StageID) -> String? {
         guard let stage = world.stage(id) else { return nil }
         if stage.isBonus {
-            if !state.clearedStages.contains(.clocktower) {
+            if !mainlineCleared {
                 return "본편을 끝내면 열리는 보너스 장면이다."
             }
             if !entitlements.fullUnlock || !entitlements.cellarChapter {
@@ -669,7 +674,7 @@ public final class GameEngine {
 
     /// 본편 엔딩을 본 뒤에만 다락방 놀이방이 열린다.
     public var playroomUnlocked: Bool {
-        state.finished || state.clearedStages.contains(.clocktower)
+        state.finished || state.clearedStages.contains(StageID.mainline.last ?? .clocktower)
     }
 
     public var miniGameRecords: MiniGameRecords {

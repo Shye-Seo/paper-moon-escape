@@ -34,6 +34,38 @@ enum DustCatalog {
                 .say(.narration("장부 끝에 다락방 서랍 이야기가 적혀 있다. 종이학을 더 모아 볼 만하겠다."))
             ],
             doneIf: [.flag(Flags.cellarLedgerRead)]
+        ),
+        DustPanel(
+            id: "post.postmarkGlass",
+            room: .stampVault,
+            title: "먼지 쌓인 소인 유리",
+            prompt: "금고 위 유리의 먼지를 닦아 소인 표를 읽자",
+            revealText: "닦아 낸 유리 아래에는 소인 표가 새겨져 있었다. '4장면의 편지는 모두 3번 소인으로 봉한다. 봉한 편지만 금고를 연다.'",
+            columns: 10,
+            rows: 8,
+            threshold: 0.72,
+            effects: [
+                .flag(Flags.postmarkSeen),
+                .react(.pico, "🔍"),
+                .say(.narration("유리 밑 소인 표를 읽었다. 봉인된 편지가 있으면 금고 서랍을 열 수 있겠다."))
+            ],
+            doneIf: [.flag(Flags.postmarkSeen)]
+        ),
+        DustPanel(
+            id: "study.lastLedger",
+            room: .finalWindow,
+            title: "먼지 쌓인 마지막 장부",
+            prompt: "창가 장부의 먼지를 닦아 마지막 줄을 읽자",
+            revealText: "장부 마지막 줄: '달은 접는 사람이 있어야 뜬다. 다섯 장면을 다 걸은 사람이 마지막 창에서 달을 한 번 더 접는다.'",
+            columns: 9,
+            rows: 7,
+            threshold: 0.7,
+            effects: [
+                .flag(Flags.lastWindowRead),
+                .react(.momo, "📖"),
+                .say(.narration("장부 마지막 줄을 읽었다. 마지막 창에서 종이달을 한 번 더 접어야 한다."))
+            ],
+            doneIf: [.flag(Flags.lastWindowRead)]
         )
     ]
 }

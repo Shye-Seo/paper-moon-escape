@@ -45,6 +45,12 @@ enum Palette {
         case .cellarStairs: return Color(red: 0.435, green: 0.373, blue: 0.318)
         case .cellarPantry: return Color(red: 0.478, green: 0.396, blue: 0.337)
         case .cellarVault: return Color(red: 0.263, green: 0.243, blue: 0.298)
+        case .postHall: return Color(red: 0.831, green: 0.792, blue: 0.706)
+        case .sortingLoft: return Color(red: 0.784, green: 0.741, blue: 0.663)
+        case .stampVault: return Color(red: 0.514, green: 0.475, blue: 0.541)
+        case .moonShelf: return Color(red: 0.561, green: 0.537, blue: 0.612)
+        case .inkRoom: return Color(red: 0.373, green: 0.361, blue: 0.451)
+        case .finalWindow: return Color(red: 0.267, green: 0.278, blue: 0.408)
         }
     }
 
@@ -58,6 +64,10 @@ enum Palette {
         case .belfry: return Color(red: 0.184, green: 0.212, blue: 0.329)
         case .cellarStairs, .cellarPantry: return Color(red: 0.353, green: 0.286, blue: 0.235)
         case .cellarVault: return Color(red: 0.208, green: 0.192, blue: 0.243)
+        case .postHall, .sortingLoft: return Color(red: 0.627, green: 0.502, blue: 0.373)
+        case .stampVault: return Color(red: 0.392, green: 0.345, blue: 0.392)
+        case .moonShelf, .inkRoom: return Color(red: 0.353, green: 0.329, blue: 0.416)
+        case .finalWindow: return Color(red: 0.243, green: 0.259, blue: 0.373)
         }
     }
 
@@ -72,6 +82,11 @@ enum Palette {
         case .cellarStairs: return butter
         case .cellarPantry: return rose
         case .cellarVault: return candle
+        case .postHall, .sortingLoft: return butter
+        case .stampVault: return mauve
+        case .moonShelf: return candle
+        case .inkRoom: return mauve
+        case .finalWindow: return rose
         }
     }
 
@@ -80,6 +95,8 @@ enum Palette {
         case .attic: return butter
         case .greenhouse: return sage
         case .clocktower: return rose
+        case .postOffice: return butter
+        case .moonStudy: return candle
         case .cellar: return mauve
         }
     }

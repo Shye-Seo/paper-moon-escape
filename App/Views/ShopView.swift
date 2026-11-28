@@ -184,7 +184,7 @@ struct ShopView: View {
                     Text("결제 없이 모두 열기")
                         .font(.cozy(12, weight: .semibold))
                         .foregroundStyle(Palette.line)
-                    Text("시뮬레이터에서 2·3장면과 지하실을 확인할 때 쓴다. 실제 결제 기록은 남지 않는다.")
+                    Text("시뮬레이터에서 2~5장면과 지하실을 확인할 때 쓴다. 실제 결제 기록은 남지 않는다.")
                         .font(.cozy(10, weight: .semibold))
                         .foregroundStyle(Palette.lineSoft)
                         .fixedSize(horizontal: false, vertical: true)

@@ -376,6 +376,9 @@ REQUIRED_FILES = [
     "Packages/PaperMoonCore/Sources/PaperMoonCore/DustPanel.swift",
     "Packages/PaperMoonCore/Sources/PaperMoonCore/Collectibles.swift",
     "Packages/PaperMoonCore/Sources/PaperMoonCore/World/CellarStage.swift",
+    "Packages/PaperMoonCore/Sources/PaperMoonCore/World/PostOfficeStage.swift",
+    "Packages/PaperMoonCore/Sources/PaperMoonCore/World/MoonStudyStage.swift",
+    "App/PrivacyInfo.xcprivacy",
     "Packages/PaperMoonCore/Sources/PaperMoonCore/Search.swift",
     "Packages/PaperMoonCore/Sources/PaperMoonCore/MiniGame.swift",
     "Packages/PaperMoonCore/Sources/PaperMoonCore/LightReadout.swift",
@@ -460,7 +463,8 @@ def check_feature_wiring() -> list[str]:
                    "recordMemoryResult", "recordChallengeResult"]:
         if needle not in engine:
             problems.append(f"GameEngine에 '{needle}' 배선이 없다")
-    for stage_file in ["AtticStage", "GreenhouseStage", "ClocktowerStage", "CellarStage"]:
+    for stage_file in ["AtticStage", "GreenhouseStage", "ClocktowerStage",
+                       "PostOfficeStage", "MoonStudyStage", "CellarStage"]:
         text = read_text(f"Packages/PaperMoonCore/Sources/PaperMoonCore/World/{stage_file}.swift")
         if "static let searchSpots: [SearchSpot]" not in text:
             problems.append(f"{stage_file}에 탐색 지점이 없다")
@@ -508,6 +512,83 @@ def check_feature_wiring() -> list[str]:
     return problems
 
 
+def check_expansion_and_privacy() -> list[str]:
+    """4·5장면 확장과 App Store 심사 필수 파일(프라이버시 매니페스트·암호화 면제) 검사."""
+    problems: list[str] = []
+    model = read_text("Packages/PaperMoonCore/Sources/PaperMoonCore/Model.swift")
+    if "[.attic, .greenhouse, .clocktower, .postOffice, .moonStudy]" not in model:
+        problems.append("본편 다섯 장면 순서가 Model.StageID.mainline에 없다")
+    for room in ["postHall", "sortingLoft", "stampVault", "moonShelf", "inkRoom", "finalWindow"]:
+        if f"case {room}" not in model:
+            problems.append(f"새 방 {room}이 RoomID에 없다")
+    for puzzle in ["letterSort", "postmarkCode", "starIndex", "moonFold"]:
+        if f"case {puzzle}" not in model:
+            problems.append(f"새 퍼즐 {puzzle}이 PuzzleID에 없다")
+
+    world_source = read_text("Packages/PaperMoonCore/Sources/PaperMoonCore/World/PaperMoonWorld.swift")
+    for token in ["PostOfficeStage.stage", "MoonStudyStage.stage", "PostOfficeStage.hotspots",
+                  "MoonStudyStage.hotspots", "PostOfficeStage.searchSpots", "MoonStudyStage.searchSpots",
+                  "MoonStudyStage.moonFoldPuzzle"]:
+        if token not in world_source:
+            problems.append(f"PaperMoonWorld에 '{token}' 연결이 없다")
+
+    items = read_text("Packages/PaperMoonCore/Sources/PaperMoonCore/World/ItemCatalog.swift")
+    for item in ["letterBundle", "postmarkStamp", "sealedLetter", "postKey", "moonPage",
+                 "inkBottle", "starInk", "silverThread", "moonNeedle", "boundBook", "wholeMoon"]:
+        if f"case {item}" not in model:
+            problems.append(f"새 아이템 {item}이 ItemID에 없다")
+    if items.count("Combo(") < 9:
+        problems.append(f"조합이 {items.count('Combo(')}개다(9개여야 한다)")
+
+    scrapbook = read_text("Packages/PaperMoonCore/Sources/PaperMoonCore/World/ScrapbookCatalog.swift")
+    for stamp in ["stampPostHall", "stampSortingLoft", "stampVault",
+                  "stampMoonShelf", "stampInkRoom", "stampFinalWindow"]:
+        if stamp not in scrapbook:
+            problems.append(f"새 스크랩북 수집품 {stamp}이 없다")
+
+    stage_views = read_text("App/Views/RoomSceneView.swift")
+    for painter in ["paintPostHall", "paintSortingLoft", "paintStampVault",
+                    "paintMoonShelf", "paintInkRoom", "paintFinalWindow"]:
+        if painter not in stage_views:
+            problems.append(f"RoomSceneView에 {painter} 그림이 없다")
+    palette = read_text("App/Theme/Palette.swift")
+    for art in [".postHall", ".sortingLoft", ".stampVault", ".moonShelf", ".inkRoom", ".finalWindow"]:
+        if art not in palette:
+            problems.append(f"Palette에 {art} 색이 없다")
+    if ".postOffice: return" not in palette or ".moonStudy: return" not in palette:
+        problems.append("Palette.stageTint에 새 장면 색이 없다")
+
+    manifest_path = ROOT / "App/PrivacyInfo.xcprivacy"
+    if not manifest_path.exists():
+        problems.append("App/PrivacyInfo.xcprivacy가 없다")
+    else:
+        import plistlib
+        try:
+            manifest = plistlib.loads(manifest_path.read_bytes())
+        except Exception as error:  # noqa: BLE001
+            manifest = {}
+            problems.append(f"PrivacyInfo.xcprivacy 파싱 실패: {error}")
+        apis = manifest.get("NSPrivacyAccessedAPITypes", [])
+        userdefaults = [entry for entry in apis
+                        if entry.get("NSPrivacyAccessedAPIType") == "NSPrivacyAccessedAPICategoryUserDefaults"]
+        if not userdefaults or "CA92.1" not in (userdefaults[0].get("NSPrivacyAccessedAPITypeReasons") or []):
+            problems.append("PrivacyInfo에 UserDefaults 사용 사유(CA92.1)가 없다")
+        if manifest.get("NSPrivacyTracking") is not False:
+            problems.append("PrivacyInfo에 추적 없음(NSPrivacyTracking=false)이 없다")
+
+    project_yml = read_text("project.yml")
+    if "ITSAppUsesNonExemptEncryption: false" not in project_yml:
+        problems.append("project.yml에 ITSAppUsesNonExemptEncryption: false가 없다")
+    if "path: App/Info.plist" not in project_yml:
+        problems.append("project.yml이 App/Info.plist를 쓰지 않는다")
+
+    readme = read_text("README.md")
+    for needle in ["종이 우표 우체국", "달 뒷면의 서재", "온전한 종이달", "본편 다섯 장면", "PrivacyInfo.xcprivacy"]:
+        if needle not in readme:
+            problems.append(f"README에 '{needle}' 설명이 없다")
+    return problems
+
+
 def check_readme_features() -> list[str]:
     problems: list[str] = []
     text = read_text("README.md")
@@ -550,10 +631,11 @@ def main() -> int:
     problems += check_project_structure()
     problems += check_feature_wiring()
     problems += check_readme_features()
+    problems += check_expansion_and_privacy()
 
     core_classes, core_methods = count_tests(core_test_files)
     app_classes, app_methods = count_tests(app_test_files)
-    if core_methods + app_methods < 100:
+    if core_methods + app_methods < 200:
         problems.append(f"테스트 메서드가 {core_methods + app_methods}개뿐이다(최소 100개)")
 
     app_lines = sum(len(f.raw.splitlines()) for f in app_files)

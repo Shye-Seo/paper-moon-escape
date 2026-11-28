@@ -129,6 +129,58 @@ enum ScrapbookCatalog {
             glyph: "🕊",
             position: ScenePoint(0.86, 0.74),
             memory: "종이 종 아래에 놓인 마지막 종이학. 열두 마리 중 가장 크고, 접힌 자리가 정갈하다."
+        ),
+
+        // ── 4장면 · 종이 우체국 (옛날 우표 3장)
+        Collectible(
+            id: .stampPostHall,
+            room: .postHall,
+            label: "창구 밑의 우표",
+            glyph: "🏷",
+            position: ScenePoint(0.24, 0.82),
+            memory: "창구 발치에서 나온 우표. 우체국 지붕이 인쇄되어 있고, 가장자리가 손때로 닳았다."
+        ),
+        Collectible(
+            id: .stampSortingLoft,
+            room: .sortingLoft,
+            label: "분류 칸의 우표",
+            glyph: "🏷",
+            position: ScenePoint(0.72, 0.30),
+            memory: "비둘기장 칸 사이에 끼어 있던 우표. 소인이 두 번 찍혀 있다. 같은 편지를 두 번 보낸 사람이 있었나 보다."
+        ),
+        Collectible(
+            id: .stampVault,
+            room: .stampVault,
+            label: "금고 뚜껑의 우표",
+            glyph: "🏷",
+            position: ScenePoint(0.40, 0.16),
+            memory: "우표 금고 뚜껑 안쪽에 붙은 우표. 반짝이는 은박이 벗겨지지 않은 채로 남아 있다."
+        ),
+
+        // ── 5장면 · 달 뒷면의 서재 (옛날 우표 3장)
+        Collectible(
+            id: .stampMoonShelf,
+            room: .moonShelf,
+            label: "서가 밑의 우표",
+            glyph: "🏷",
+            position: ScenePoint(0.88, 0.86),
+            memory: "서가 기둥 밑에서 나온 우표. 달의 뒷면이 인쇄되어 있어, 어느 쪽이 앞인지 알 수 없다."
+        ),
+        Collectible(
+            id: .stampInkRoom,
+            room: .inkRoom,
+            label: "잉크 묻은 우표",
+            glyph: "🏷",
+            position: ScenePoint(0.18, 0.42),
+            memory: "잉크 못가에 떨어져 있던 우표. 절반이 별빛 잉크로 젖어 있다."
+        ),
+        Collectible(
+            id: .stampFinalWindow,
+            room: .finalWindow,
+            label: "마지막 창의 우표",
+            glyph: "🏷",
+            position: ScenePoint(0.62, 0.24),
+            memory: "마지막 창틀에 붙어 있던 우표. 우표 안의 달이 지금 창밖의 달과 똑같이 생겼다."
         )
     ]
 

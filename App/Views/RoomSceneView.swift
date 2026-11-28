@@ -24,6 +24,12 @@ struct RoomSceneView: View {
             case .cellarStairs: paintCellarStairs(&context, size)
             case .cellarPantry: paintCellarPantry(&context, size)
             case .cellarVault: paintCellarVault(&context, size)
+            case .postHall: paintPostHall(&context, size)
+            case .sortingLoft: paintSortingLoft(&context, size)
+            case .stampVault: paintStampVault(&context, size)
+            case .moonShelf: paintMoonShelf(&context, size)
+            case .inkRoom: paintInkRoom(&context, size)
+            case .finalWindow: paintFinalWindow(&context, size)
             }
             paintPaperGrain(&context, size)
         }
@@ -553,6 +559,303 @@ struct RoomSceneView: View {
         stairs.addLine(to: CGPoint(x: w * 0.86, y: h * 0.20))
         stairs.addLine(to: CGPoint(x: w * 0.96, y: h * 0.32))
         context.stroke(stairs, with: .color(Palette.cream.opacity(0.7)), lineWidth: 1.3)
+    }
+
+
+    // MARK: 4장면 · 종이 우표 우체국
+
+    private func paintPostHall(_ context: inout GraphicsContext, _ size: CGSize) {
+        let w = size.width
+        let h = size.height
+
+        // 창구 카운터
+        let counter = Path(roundedRect: CGRect(x: w * 0.10, y: h * 0.52, width: w * 0.80, height: h * 0.20),
+                           cornerRadius: 8)
+        Brush.paint(counter, in: &context, fill: Palette.butter)
+
+        // 창구 칸살
+        for index in 0..<4 {
+            let x = w * (0.16 + CGFloat(index) * 0.18)
+            var bar = Path()
+            bar.move(to: CGPoint(x: x, y: h * 0.24))
+            bar.addLine(to: CGPoint(x: x, y: h * 0.52))
+            context.stroke(bar, with: .color(Palette.lineSoft.opacity(0.55)), lineWidth: 1.2)
+        }
+        var sill = Path()
+        sill.move(to: CGPoint(x: w * 0.12, y: h * 0.24))
+        sill.addLine(to: CGPoint(x: w * 0.88, y: h * 0.24))
+        context.stroke(sill, with: .color(Palette.lineSoft.opacity(0.55)), lineWidth: 1.3)
+
+        // 창구 종
+        let bell = Path()
+        bell.move(to: CGPoint(x: w * 0.74, y: h * 0.34))
+        bell.addQuadCurve(to: CGPoint(x: w * 0.68, y: h * 0.46), control: CGPoint(x: w * 0.68, y: h * 0.38))
+        bell.addLine(to: CGPoint(x: w * 0.86, y: h * 0.46))
+        bell.addQuadCurve(to: CGPoint(x: w * 0.80, y: h * 0.34), control: CGPoint(x: w * 0.86, y: h * 0.38))
+        bell.closeSubpath()
+        Brush.paint(bell, in: &context, fill: Palette.rose)
+
+        // 창구 위 편지 더미
+        for index in 0..<3 {
+            let letter = Path(roundedRect: CGRect(x: w * (0.20 + CGFloat(index) * 0.07),
+                                                  y: h * (0.44 - CGFloat(index) * 0.02),
+                                                  width: w * 0.16, height: h * 0.08),
+                              cornerRadius: 3)
+            Brush.paint(letter, in: &context, fill: Palette.cream)
+        }
+
+        // 게시판
+        let board = Path(roundedRect: CGRect(x: w * 0.06, y: h * 0.14, width: w * 0.22, height: h * 0.24),
+                         cornerRadius: 5)
+        Brush.paint(board, in: &context, fill: Palette.paper)
+        for index in 0..<3 {
+            var line = Path()
+            line.move(to: CGPoint(x: w * 0.09, y: h * (0.19 + CGFloat(index) * 0.05)))
+            line.addLine(to: CGPoint(x: w * 0.25, y: h * (0.19 + CGFloat(index) * 0.05)))
+            context.stroke(line, with: .color(Palette.lineSoft.opacity(0.45)), lineWidth: 1)
+        }
+
+        Brush.glow(&context, center: CGPoint(x: w * 0.50, y: h * 0.30), radius: w * 0.40, strength: 0.20)
+    }
+
+    private func paintSortingLoft(_ context: inout GraphicsContext, _ size: CGSize) {
+        let w = size.width
+        let h = size.height
+
+        // 비둘기장 칸
+        for column in 0..<3 {
+            for row in 0..<3 {
+                let cell = Path(roundedRect: CGRect(
+                    x: w * (0.46 + CGFloat(column) * 0.15),
+                    y: h * (0.14 + CGFloat(row) * 0.14),
+                    width: w * 0.12,
+                    height: h * 0.10
+                ), cornerRadius: 3)
+                Brush.paint(cell, in: &context, fill: Palette.paper)
+            }
+        }
+
+        // 분류 선반
+        let rack = Path(roundedRect: CGRect(x: w * 0.16, y: h * 0.44, width: w * 0.46, height: h * 0.22),
+                        cornerRadius: 7)
+        Brush.paint(rack, in: &context, fill: Palette.butter)
+        for index in 0..<3 {
+            var divider = Path()
+            divider.move(to: CGPoint(x: w * (0.28 + CGFloat(index) * 0.12), y: h * 0.46))
+            divider.addLine(to: CGPoint(x: w * (0.28 + CGFloat(index) * 0.12), y: h * 0.64))
+            context.stroke(divider, with: .color(Palette.lineSoft.opacity(0.5)), lineWidth: 1.1)
+        }
+
+        // 잉크대
+        let ink = Path(roundedRect: CGRect(x: w * 0.10, y: h * 0.28, width: w * 0.16, height: h * 0.12),
+                       cornerRadius: 4)
+        Brush.paint(ink, in: &context, fill: Palette.duskDeep)
+        var quill = Path()
+        quill.move(to: CGPoint(x: w * 0.18, y: h * 0.28))
+        quill.addQuadCurve(to: CGPoint(x: w * 0.10, y: h * 0.10), control: CGPoint(x: w * 0.12, y: h * 0.18))
+        context.stroke(quill, with: .color(Palette.lineSoft.opacity(0.7)), lineWidth: 1.2)
+
+        // 다락 창
+        let window = Path(roundedRect: CGRect(x: w * 0.72, y: h * 0.10, width: w * 0.20, height: h * 0.22),
+                          cornerRadius: 6)
+        Brush.paint(window, in: &context, fill: Palette.dusk)
+        Brush.glow(&context, center: CGPoint(x: w * 0.30, y: h * 0.55), radius: w * 0.35, strength: 0.18)
+    }
+
+    private func paintStampVault(_ context: inout GraphicsContext, _ size: CGSize) {
+        let w = size.width
+        let h = size.height
+
+        // 둥근 금고 문
+        let door = Path(ellipseIn: CGRect(x: w * 0.32, y: h * 0.22, width: w * 0.36, height: w * 0.36))
+        Brush.paint(door, in: &context, fill: Palette.mauve)
+        let handle = Path(ellipseIn: CGRect(x: w * 0.46, y: h * 0.36, width: w * 0.08, height: w * 0.08))
+        Brush.paint(handle, in: &context, fill: Palette.butter)
+        for index in 0..<8 {
+            let angle = CGFloat(index) * .pi / 4
+            let bolt = Path(ellipseIn: CGRect(
+                x: w * 0.50 + cos(angle) * w * 0.15 - 3,
+                y: h * 0.40 + sin(angle) * w * 0.15 - 3,
+                width: 6,
+                height: 6
+            ))
+            context.fill(bolt, with: .color(Palette.lineSoft.opacity(0.7)))
+        }
+
+        // 소인 유리 (먼지 판)
+        let glass = Path(roundedRect: CGRect(x: w * 0.38, y: h * 0.62, width: w * 0.24, height: h * 0.10),
+                         cornerRadius: 4)
+        Brush.paint(glass, in: &context, fill: Palette.cream.opacity(0.85))
+
+        // 우표 액자
+        let frame = Path(roundedRect: CGRect(x: w * 0.10, y: h * 0.16, width: w * 0.16, height: h * 0.20),
+                         cornerRadius: 4)
+        Brush.paint(frame, in: &context, fill: Palette.butter)
+        let stamp = Path(roundedRect: CGRect(x: w * 0.12, y: h * 0.19, width: w * 0.12, height: h * 0.14),
+                         cornerRadius: 2)
+        context.fill(stamp, with: .color(Palette.rose.opacity(0.6)))
+
+        // 서랍
+        let drawer = Path(roundedRect: CGRect(x: w * 0.70, y: h * 0.30, width: w * 0.18, height: h * 0.34),
+                          cornerRadius: 5)
+        Brush.paint(drawer, in: &context, fill: Palette.butter)
+        var keyhole = Path()
+        keyhole.move(to: CGPoint(x: w * 0.79, y: h * 0.46))
+        keyhole.addLine(to: CGPoint(x: w * 0.79, y: h * 0.52))
+        context.stroke(keyhole, with: .color(Palette.lineSoft.opacity(0.8)), lineWidth: 2)
+
+        Brush.glow(&context, center: CGPoint(x: w * 0.50, y: h * 0.40), radius: w * 0.40, strength: 0.16)
+    }
+
+    // MARK: 5장면 · 달 뒷면의 서재
+
+    private func paintMoonShelf(_ context: inout GraphicsContext, _ size: CGSize) {
+        let w = size.width
+        let h = size.height
+
+        // 서가 세 칸
+        for column in 0..<3 {
+            let shelfFrame = Path(roundedRect: CGRect(
+                x: w * (0.10 + CGFloat(column) * 0.28),
+                y: h * 0.12,
+                width: w * 0.22,
+                height: h * 0.56
+            ), cornerRadius: 6)
+            Brush.paint(shelfFrame, in: &context, fill: Palette.butter)
+            for row in 0..<3 {
+                var board = Path()
+                board.move(to: CGPoint(x: w * (0.11 + CGFloat(column) * 0.28),
+                                       y: h * (0.26 + CGFloat(row) * 0.16)))
+                board.addLine(to: CGPoint(x: w * (0.31 + CGFloat(column) * 0.28),
+                                          y: h * (0.26 + CGFloat(row) * 0.16)))
+                context.stroke(board, with: .color(Palette.lineSoft.opacity(0.45)), lineWidth: 1.1)
+
+                // 책등
+                for book in 0..<3 {
+                    let spine = Path(roundedRect: CGRect(
+                        x: w * (0.13 + CGFloat(column) * 0.28 + CGFloat(book) * 0.05),
+                        y: h * (0.19 + CGFloat(row) * 0.16),
+                        width: w * 0.035,
+                        height: h * 0.07
+                    ), cornerRadius: 1)
+                    context.fill(spine, with: .color(Palette.rose.opacity(0.55 - Double(book) * 0.1)))
+                }
+            }
+        }
+
+        // 별 지수 표시(책등 별)
+        for index in 0..<6 {
+            let star = Brush.star(
+                center: CGPoint(x: w * (0.16 + CGFloat(index) * 0.14), y: h * (0.16 + CGFloat(index % 2) * 0.04)),
+                outer: 5,
+                inner: 2,
+                points: 4
+            )
+            context.fill(star, with: .color(Palette.candle.opacity(0.9)))
+        }
+
+        // 달빛 책상
+        let table = Path(roundedRect: CGRect(x: w * 0.34, y: h * 0.62, width: w * 0.32, height: h * 0.10),
+                         cornerRadius: 5)
+        Brush.paint(table, in: &context, fill: Palette.butter)
+        let page = Path(roundedRect: CGRect(x: w * 0.42, y: h * 0.56, width: w * 0.16, height: h * 0.08),
+                        cornerRadius: 2)
+        Brush.paint(page, in: &context, fill: Palette.cream)
+
+        Brush.glow(&context, center: CGPoint(x: w * 0.50, y: h * 0.48), radius: w * 0.45, strength: 0.24)
+    }
+
+    private func paintInkRoom(_ context: inout GraphicsContext, _ size: CGSize) {
+        let w = size.width
+        let h = size.height
+
+        // 잉크 못
+        let pool = Path(ellipseIn: CGRect(x: w * 0.10, y: h * 0.60, width: w * 0.34, height: h * 0.14))
+        Brush.paint(pool, in: &context, fill: Palette.duskDeep)
+        Brush.glow(&context, center: CGPoint(x: w * 0.27, y: h * 0.67), radius: w * 0.24, strength: 0.18)
+
+        // 잉크병
+        let bottle = Path(roundedRect: CGRect(x: w * 0.48, y: h * 0.56, width: w * 0.08, height: h * 0.12),
+                          cornerRadius: 3)
+        Brush.paint(bottle, in: &context, fill: Palette.dusk)
+
+        // 실패
+        let spool = Path(roundedRect: CGRect(x: w * 0.14, y: h * 0.38, width: w * 0.14, height: h * 0.12),
+                         cornerRadius: 4)
+        Brush.paint(spool, in: &context, fill: Palette.cream)
+        var thread = Path()
+        thread.move(to: CGPoint(x: w * 0.28, y: h * 0.44))
+        thread.addQuadCurve(to: CGPoint(x: w * 0.42, y: h * 0.52), control: CGPoint(x: w * 0.36, y: h * 0.40))
+        context.stroke(thread, with: .color(Palette.cream.opacity(0.9)), lineWidth: 1.2)
+
+        // 별 지수 다이얼
+        let panel = Path(roundedRect: CGRect(x: w * 0.56, y: h * 0.24, width: w * 0.30, height: h * 0.22),
+                         cornerRadius: 6)
+        Brush.paint(panel, in: &context, fill: Palette.mauve)
+        for index in 0..<3 {
+            let dial = Path(ellipseIn: CGRect(
+                x: w * (0.60 + CGFloat(index) * 0.09),
+                y: h * 0.30,
+                width: w * 0.07,
+                height: w * 0.07
+            ))
+            Brush.paint(dial, in: &context, fill: Palette.butter)
+        }
+
+        // 마른 깃펜
+        var quill = Path()
+        quill.move(to: CGPoint(x: w * 0.86, y: h * 0.52))
+        quill.addQuadCurve(to: CGPoint(x: w * 0.76, y: h * 0.20), control: CGPoint(x: w * 0.90, y: h * 0.34))
+        context.stroke(quill, with: .color(Palette.lineSoft.opacity(0.7)), lineWidth: 1.3)
+    }
+
+    private func paintFinalWindow(_ context: inout GraphicsContext, _ size: CGSize) {
+        let w = size.width
+        let h = size.height
+
+        // 큰 둥근 창
+        let window = Path(ellipseIn: CGRect(x: w * 0.26, y: h * 0.10, width: w * 0.48, height: w * 0.48))
+        Brush.paint(window, in: &context, fill: Palette.duskDeep)
+
+        // 창 안쪽 달
+        let innerMoon = Path(ellipseIn: CGRect(x: w * 0.36, y: h * 0.20, width: w * 0.16, height: w * 0.16))
+        context.fill(innerMoon, with: .color(Palette.butter.opacity(0.9)))
+
+        // 창 바깥 달
+        let outerMoon = Path(ellipseIn: CGRect(x: w * 0.56, y: h * 0.26, width: w * 0.14, height: w * 0.14))
+        context.fill(outerMoon, with: .color(Palette.cream.opacity(0.85)))
+        Brush.glow(&context, center: CGPoint(x: w * 0.50, y: h * 0.34), radius: w * 0.50, strength: 0.30)
+
+        // 창틀 걸이
+        var hook = Path()
+        hook.move(to: CGPoint(x: w * 0.50, y: h * 0.10))
+        hook.addLine(to: CGPoint(x: w * 0.50, y: h * 0.20))
+        context.stroke(hook, with: .color(Palette.lineSoft.opacity(0.65)), lineWidth: 1.4)
+
+        // 달 접는 책상
+        let desk = Path(roundedRect: CGRect(x: w * 0.28, y: h * 0.64, width: w * 0.44, height: h * 0.12),
+                        cornerRadius: 6)
+        Brush.paint(desk, in: &context, fill: Palette.butter)
+
+        // 먼지 쌓인 장부
+        let ledger = Path(roundedRect: CGRect(x: w * 0.08, y: h * 0.52, width: w * 0.18, height: h * 0.16),
+                          cornerRadius: 3)
+        Brush.paint(ledger, in: &context, fill: Palette.paper)
+
+        // 별자리 판
+        let chart = Path(roundedRect: CGRect(x: w * 0.74, y: h * 0.30, width: w * 0.20, height: h * 0.24),
+                         cornerRadius: 4)
+        Brush.paint(chart, in: &context, fill: Palette.dusk)
+        for index in 0..<5 {
+            let star = Brush.star(
+                center: CGPoint(x: w * (0.78 + CGFloat(index % 3) * 0.06),
+                                y: h * (0.34 + CGFloat(index / 3) * 0.08)),
+                outer: 4,
+                inner: 1.6,
+                points: 4
+            )
+            context.fill(star, with: .color(Palette.cream.opacity(0.9)))
+        }
     }
 
     // MARK: 보너스 장면 · 비밀 다락방 지하실

@@ -72,11 +72,12 @@ final class ContentTests: XCTestCase {
         XCTAssertTrue(problems.isEmpty, "콘텐츠 문제: \(problems.joined(separator: ", "))")
     }
 
-    func testThreeMainStagesPlusBonusCellar() {
+    func testFiveMainStagesPlusBonusCellar() {
         let world = World.paperMoon
-        XCTAssertEqual(world.mainStages.count, 3, "본편은 세 장면")
+        XCTAssertEqual(world.mainStages.count, 5, "본편은 다섯 장면")
         XCTAssertEqual(world.bonusStages.count, 1, "보너스 장면은 지하실 하나")
-        XCTAssertEqual(world.stages.count, 4)
+        XCTAssertEqual(world.stages.count, 6)
+        XCTAssertEqual(StageID.mainline, [.attic, .greenhouse, .clocktower, .postOffice, .moonStudy])
         for stage in world.stages {
             XCTAssertEqual(stage.rooms.count, 3, "\(stage.id) 방 개수")
             XCTAssertEqual(stage.isBonus, stage.id.isBonus, "\(stage.id) 보너스 표시")
@@ -97,6 +98,10 @@ final class ContentTests: XCTestCase {
         XCTAssertTrue(world.puzzles(in: .greenhouse).contains { $0.id == .frogSong })
         XCTAssertTrue(world.puzzles(in: .greenhouse).contains { $0.id == .tornPaperCode })
         XCTAssertTrue(world.puzzles(in: .clocktower).contains { $0.id == .gearDials })
+        XCTAssertTrue(world.puzzles(in: .postOffice).contains { $0.id == .letterSort })
+        XCTAssertTrue(world.puzzles(in: .postOffice).contains { $0.id == .postmarkCode })
+        XCTAssertTrue(world.puzzles(in: .moonStudy).contains { $0.id == .starIndex })
+        XCTAssertTrue(world.puzzles(in: .moonStudy).contains { $0.id == .moonFold })
         XCTAssertTrue(world.puzzles(in: .cellar).contains { $0.id == .cellarBoat })
         XCTAssertTrue(world.puzzles(in: .cellar).contains { $0.id == .cellarVaultCode })
     }
@@ -112,14 +117,18 @@ final class ContentTests: XCTestCase {
         }
     }
 
-    func testAllFiveCombosExist() {
+    func testAllNineCombosExist() {
         let world = World.paperMoon
-        XCTAssertEqual(world.combos.count, 5)
+        XCTAssertEqual(world.combos.count, 9)
         XCTAssertNotNil(world.combo(.keyShardOval, .keyShardTooth))
         XCTAssertNotNil(world.combo(.brokenKey, .glueBottle))
         XCTAssertNotNil(world.combo(.emptyJar, .firefly))
         XCTAssertNotNil(world.combo(.windKey, .gear))
         XCTAssertNotNil(world.combo(.paperMoonLamp, .candleStub))
+        XCTAssertNotNil(world.combo(.letterBundle, .postmarkStamp))
+        XCTAssertNotNil(world.combo(.moonPage, .inkBottle))
+        XCTAssertNotNil(world.combo(.starInk, .silverThread))
+        XCTAssertNotNil(world.combo(.boundBook, .moonNeedle))
     }
 
     func testScrapbookHasTwelveCranesAcrossNineRooms() {
@@ -127,7 +136,8 @@ final class ContentTests: XCTestCase {
         let cranes = world.collectibles.filter { $0.kind == .crane }
         XCTAssertEqual(cranes.count, 12)
         XCTAssertEqual(Set(cranes.map { $0.room }).count, 9, "본편 9개 방 모두에 종이학이 있다")
-        XCTAssertEqual(world.collectibles.filter { $0.kind == .stamp }.count, 3)
+        XCTAssertEqual(world.collectibles.filter { $0.kind == .stamp }.count, 9,
+                       "본편 3장 + 4·5장면 방마다 한 장씩")
         for collectible in world.collectibles {
             XCTAssertFalse(collectible.memory.isEmpty, "\(collectible.id) 기억이 비었다")
             XCTAssertNotNil(world.room(collectible.room))
@@ -136,7 +146,7 @@ final class ContentTests: XCTestCase {
 
     func testDustPanelsAreWiredToTheirRooms() {
         let world = World.paperMoon
-        XCTAssertEqual(world.dustPanels.count, 2)
+        XCTAssertEqual(world.dustPanels.count, 4)
         for panel in world.dustPanels {
             XCTAssertNotNil(world.room(panel.room))
             XCTAssertFalse(panel.effects.isEmpty)

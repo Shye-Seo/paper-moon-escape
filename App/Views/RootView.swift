@@ -112,7 +112,7 @@ struct TitleView: View {
                 }
                 .padding(.horizontal, 30)
 
-                Text("모모 & 피코의 종이 모험 · 본편 세 장면 + 보너스 지하실")
+                Text("모모 & 피코의 종이 모험 · 본편 다섯 장면 + 보너스 지하실")
                     .font(.cozy(10, weight: .semibold))
                     .foregroundStyle(Palette.lineSoft.opacity(0.75))
                     .padding(.bottom, 14)

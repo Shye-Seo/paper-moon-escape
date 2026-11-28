@@ -87,9 +87,9 @@ final class ProgressTests: XCTestCase {
     func testFullWalkthroughFinishesGame() {
         let engine = Playthrough.run()
         XCTAssertTrue(engine.state.finished)
-        XCTAssertEqual(engine.state.clearedStages.count, 3)
-        XCTAssertEqual(engine.state.stage, .clocktower)
-        XCTAssertEqual(engine.state.room, .towerBelfry)
+        XCTAssertEqual(engine.state.clearedStages.count, 5, "본편 다섯 장면을 모두 걸었다")
+        XCTAssertEqual(engine.state.stage, .moonStudy)
+        XCTAssertEqual(engine.state.room, .finalWindow)
         XCTAssertFalse(engine.state.inventory.contains(.paperMoonShard))
         XCTAssertNil(engine.selectedItem)
     }
@@ -97,10 +97,12 @@ final class ProgressTests: XCTestCase {
     func testWalkthroughProducesEndingSummary() {
         let engine = Playthrough.run()
         let summary = engine.summary()
-        XCTAssertEqual(summary.clearedStages, 3)
+        XCTAssertEqual(summary.clearedStages, 5)
         XCTAssertEqual(summary.hintsUsed, 0)
-        XCTAssertEqual(summary.craftedCount, 5, "부러진 열쇠 · 이어 붙인 열쇠 · 랜턴 · 시계 부품 · 켜진 종이달 등불")
-        XCTAssertEqual(summary.itemCount, 3, "엔딩 시점에는 랜턴 · 물뿌리개 · 켜진 종이달 등불이 남는다")
+        XCTAssertEqual(summary.craftedCount, 9,
+                       "부러진 열쇠 · 이어 붙인 열쇠 · 랜턴 · 시계 부품 · 켜진 종이달 등불 · 봉인된 편지 · 별빛 잉크 · 매듭지은 책 · 온전한 종이달")
+        XCTAssertEqual(summary.itemCount, 6,
+                       "엔딩 시점에는 랜턴 · 물뿌리개 · 켜진 종이달 등불 · 비둘기 깃털 · 달바늘 · 온전한 종이달이 남는다")
     }
 
     func testStageTransitionCarriesOpeningText() {

@@ -81,7 +81,41 @@ enum Playthrough {
         _ = engine.completeDustPanel("tower.mirror")                     // 유리에 새겨진 글씨
         _ = engine.moveRight()
         _ = engine.tapInventoryItem(.paperMoonShard)
-        _ = engine.tap(.paperBell)             // 엔딩
+        _ = engine.tap(.paperBell)             // 종탑 클리어 → 4장면으로
+
+        // ── 4. 종이 우표 우체국
+        _ = engine.tap(.mailCounter)           // 편지 다발
+        _ = engine.tap(.posterBoard)           // 분류 순서
+        _ = engine.moveRight()                 // 창구 → 분류 다락
+        _ = engine.tap(.sortRack)              // 분류 퍼즐 열기
+        _ = engine.solvePuzzle(.letterSort, answer: [0, 1, 3, 2])        // 금고 문 열림
+        _ = engine.setCharacter(.pico)
+        runSearch(engine, "post.pigeonHole")   // 소인 도장
+        runSearch(engine, "post.parcelShelf")  // 비둘기 깃털
+        _ = engine.setCharacter(.momo)
+        _ = engine.combine(.letterBundle, .postmarkStamp)                // 봉인된 편지
+        _ = engine.moveRight()                 // 분류 다락 → 우표 금고
+        _ = engine.tap(.stampAlbum)            // 소인 퍼즐 열기
+        _ = engine.solvePuzzle(.postmarkCode, answer: [2, 0, 3, 1])      // 우편함 열쇠
+        _ = engine.tapInventoryItem(.postKey)
+        _ = engine.tap(.vaultDrawer)           // 4장면 클리어 → 5장면으로
+
+        // ── 5. 달 뒷면의 서재
+        _ = engine.tap(.readingTable)          // 달의 마지막 장
+        _ = engine.tap(.bookSpine)             // 별 지수 순서
+        runSearch(engine, "study.shelfLadder") // 은실
+        _ = engine.moveRight()                 // 서가 → 잉크 방
+        _ = engine.tap(.inkPool)               // 잉크병
+        _ = engine.combine(.moonPage, .inkBottle)                        // 별빛 잉크
+        _ = engine.combine(.starInk, .silverThread)                      // 매듭지은 책
+        _ = engine.tap(.dialShelf)             // 별 지수 퍼즐 열기
+        _ = engine.solvePuzzle(.starIndex, answer: [3, 1, 2])            // 달바늘
+        _ = engine.combine(.boundBook, .moonNeedle)                      // 온전한 종이달
+        _ = engine.moveRight()                 // 잉크 방 → 마지막 창
+        _ = engine.tap(.moonDesk)              // 마지막 접기 퍼즐 열기
+        _ = engine.solvePuzzle(.moonFold, answer: [0, 2, 1, 3])
+        _ = engine.tapInventoryItem(.wholeMoon)
+        _ = engine.tap(.lastWindow)            // 엔딩
 
         return engine
     }
@@ -115,7 +149,7 @@ enum Playthrough {
             room: .cellarSteps,
             startedAt: now(),
             finished: true,
-            clearedStages: [.attic, .greenhouse, .clocktower]
+            clearedStages: [.attic, .greenhouse, .clocktower, .postOffice, .moonStudy]
         )
         let engine = GameEngine(
             world: world,
@@ -172,7 +206,7 @@ enum Playthrough {
             inventory: [.lantern],
             flags: [Flags.clockWound],
             startedAt: now(),
-            clearedStages: [.attic, .greenhouse, .clocktower]
+            clearedStages: [.attic, .greenhouse, .clocktower, .postOffice, .moonStudy]
         )
         let engine = GameEngine(
             world: world,

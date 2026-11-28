@@ -31,7 +31,23 @@ enum ItemCatalog {
         Item(id: .oilLamp, name: "기름등잔", glyph: "🪔", note: "벽 고리에 걸려 있던 작은 기름등잔. 심지에 기름이 남아 있다."),
         Item(id: .rustyHandle, name: "녹슨 손잡이", glyph: "🔩", note: "철문 손잡이 대신 끼울 수 있을 만한 녹슨 쇠 손잡이."),
         Item(id: .paperBoat, name: "접은 종이배", glyph: "⛵", note: "양피지로 접은 작은 배. 물에 띄우면 잠깐은 뜬다."),
-        Item(id: .vaultKey, name: "금고 열쇠", glyph: "🗝", note: "젖은 바닥에서 건져 낸 작고 무거운 열쇠.")
+        Item(id: .vaultKey, name: "금고 열쇠", glyph: "🗝", note: "젖은 바닥에서 건져 낸 작고 무거운 열쇠."),
+
+        // 4장면 · 종이 우체국
+        Item(id: .letterBundle, name: "묶인 편지 다발", glyph: "✉️", note: "실로 묶인 채 창구에 놓여 있던 편지 다발. 아직 소인이 찍히지 않았다."),
+        Item(id: .postmarkStamp, name: "소인 도장", glyph: "🔖", note: "손때가 묻은 소인 도장. 빛에 비추면 글자가 떠오른다."),
+        Item(id: .sealedLetter, name: "봉인된 편지", glyph: "💌", note: "소인을 찍어 봉한 편지. 봉한 자리에서 종이달 냄새가 난다."),
+        Item(id: .postKey, name: "우편함 열쇠", glyph: "🗝", note: "금고 서랍에 맞는 작은 열쇠. 끝에 우표 모양이 새겨져 있다."),
+        Item(id: .pigeonFeather, name: "비둘기 깃털", glyph: "🪶", note: "분류 다락에 떨어진 비둘기 깃털. 아직 따뜻하다."),
+
+        // 5장면 · 달 뒷면의 서재
+        Item(id: .moonPage, name: "달의 마지막 장", glyph: "📖", note: "달 뒷면에 붙어 있던 종이 한 장. 접힌 자국이 달 모양이다."),
+        Item(id: .inkBottle, name: "잉크병", glyph: "🖋", note: "뚜껑이 반쯤 열린 잉크병. 잉크가 아직 마르지 않았다."),
+        Item(id: .starInk, name: "별빛 잉크", glyph: "🌌", note: "달의 마지막 장에 잉크를 풀면 별빛이 글자 사이로 흐른다."),
+        Item(id: .silverThread, name: "은실", glyph: "🧵", note: "은빛으로 반짝이는 실. 끊어지지 않고 끝이 저절로 감긴다."),
+        Item(id: .moonNeedle, name: "달바늘", glyph: "🪡", note: "별 지수 다이얼 뒤에서 나온 바늘. 달 모양 귀가 달려 있다."),
+        Item(id: .boundBook, name: "매듭지은 책", glyph: "📚", note: "별빛 잉크와 은실로 매듭지은 얇은 책. 펼치면 달이 한 장씩 넘어간다."),
+        Item(id: .wholeMoon, name: "온전한 종이달", glyph: "🌕", note: "매듭지은 책을 달바늘로 꿰어 만든 온전한 종이달.")
     ]
 }
 
@@ -69,6 +85,32 @@ enum ComboCatalog {
             result: .moonLamp,
             text: "종이달 등불의 빈 심지에 짧은 초를 끼우고 불을 붙였다. 종이가 달빛처럼 은은하게 밝아진다.",
             flag: Flags.lampLit
+        ),
+        Combo(
+            a: .letterBundle,
+            b: .postmarkStamp,
+            result: .sealedLetter,
+            text: "편지 다발에 소인을 찍어 봉했다. 봉한 자리에서 종이달 냄새가 났다.",
+            flag: Flags.postmarkSeen
+        ),
+        Combo(
+            a: .moonPage,
+            b: .inkBottle,
+            result: .starInk,
+            text: "달의 마지막 장에 잉크를 풀자, 글자 사이로 별빛이 흘렀다.",
+            flag: Flags.moonPageTaken
+        ),
+        Combo(
+            a: .starInk,
+            b: .silverThread,
+            result: .boundBook,
+            text: "별빛 잉크와 은실로 얇은 책을 매듭지었다. 펼치면 달이 한 장씩 넘어간다."
+        ),
+        Combo(
+            a: .boundBook,
+            b: .moonNeedle,
+            result: .wholeMoon,
+            text: "달바늘로 책을 꿰자, 책 전체가 둥근 종이달로 접혔다. 손안에 달이 하나 들어왔다."
         )
     ]
 }

@@ -48,6 +48,21 @@ public enum Flags {
     public static let vaultKeyTaken = "cellar.vaultKeyTaken"
     public static let cellarLedgerRead = "cellar.ledgerRead"
 
+    // 4장면 · 종이 우체국
+    public static let sawSortPoster = "post.sawSortPoster"
+    public static let mailSorted = "post.mailSorted"
+    public static let pigeonFeatherTaken = "post.pigeonFeatherTaken"
+    public static let postmarkSeen = "post.postmarkSeen"
+    public static let vaultOpened = "post.vaultOpened"
+
+    // 5장면 · 달 뒷면의 서재
+    public static let moonPageTaken = "study.moonPageTaken"
+    public static let sawStarIndex = "study.sawStarIndex"
+    public static let starIndexAligned = "study.starIndexAligned"
+    public static let moonNeedleTaken = "study.moonNeedleTaken"
+    public static let moonFolded = "study.moonFolded"
+    public static let lastWindowRead = "study.lastWindowRead"
+
     // 수집과 비밀 서랍
     public static let cranesComplete = "collection.cranesComplete"
     public static let secretDrawer = "collection.secretDrawer"

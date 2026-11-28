@@ -127,7 +127,7 @@ final class SearchTests: XCTestCase {
     func testDeepSearchCranesArePartOfTheTwelve() {
         let searchCranes = world.searchOnlyCollectibles.filter { $0.kind == .crane }
         XCTAssertEqual(searchCranes.count, 3)
-        XCTAssertEqual(world.searchOnlyCollectibles.filter { $0.kind == .stamp }.count, 1)
+        XCTAssertEqual(world.searchOnlyCollectibles.filter { $0.kind == .stamp }.count, 2)
         XCTAssertEqual(world.collectibles.filter { $0.kind == .crane }.count, 12)
     }
 
@@ -210,7 +210,7 @@ final class SearchTests: XCTestCase {
         for stage in world.stages {
             XCTAssertGreaterThanOrEqual(world.searchSpots(in: stage.id).count, 1, "\(stage.id)에 탐색 지점이 없다")
         }
-        XCTAssertEqual(world.searchSpots.count, 10)
+        XCTAssertEqual(world.searchSpots.count, 14)
     }
 }
 

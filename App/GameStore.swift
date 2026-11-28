@@ -445,7 +445,7 @@ final class GameStore: ObservableObject {
     }
 
     var hasFinishedMainStory: Bool {
-        engine.state.clearedStages.contains(.clocktower)
+        engine.mainlineCleared
     }
 
     var elapsedText: String {

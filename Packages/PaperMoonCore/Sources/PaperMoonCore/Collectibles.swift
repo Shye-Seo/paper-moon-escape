@@ -35,9 +35,21 @@ public enum CollectibleID: String, Codable, CaseIterable, Hashable, Sendable {
     case stampGreenhouse
     case stampTower
 
+    // 4장면 · 종이 우체국
+    case stampPostHall
+    case stampSortingLoft
+    case stampVault
+
+    // 5장면 · 달 뒷면의 서재
+    case stampMoonShelf
+    case stampInkRoom
+    case stampFinalWindow
+
     public var kind: CollectibleKind {
         switch self {
-        case .stampAttic, .stampGreenhouse, .stampTower:
+        case .stampAttic, .stampGreenhouse, .stampTower,
+             .stampPostHall, .stampSortingLoft, .stampVault,
+             .stampMoonShelf, .stampInkRoom, .stampFinalWindow:
             return .stamp
         case .craneAtticLanding, .craneAtticLadder, .craneToyCloset, .craneToyShelf,
              .craneMoonWindow, .craneVines, .cranePond, .craneGlass, .craneFirefly,
@@ -64,6 +76,12 @@ public enum CollectibleID: String, Codable, CaseIterable, Hashable, Sendable {
         case .stampAttic: return 21
         case .stampGreenhouse: return 22
         case .stampTower: return 23
+        case .stampPostHall: return 24
+        case .stampSortingLoft: return 25
+        case .stampVault: return 26
+        case .stampMoonShelf: return 27
+        case .stampInkRoom: return 28
+        case .stampFinalWindow: return 29
         }
     }
 }

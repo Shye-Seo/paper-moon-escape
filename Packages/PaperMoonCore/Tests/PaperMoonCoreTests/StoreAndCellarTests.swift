@@ -174,7 +174,7 @@ final class CellarChapterTests: XCTestCase {
         let engine = TestHelp.engine(
             at: .towerBelfry,
             stage: .clocktower,
-            cleared: [.attic, .greenhouse, .clocktower],
+            cleared: [.attic, .greenhouse, .clocktower, .postOffice, .moonStudy],
             entitlements: Entitlements(fullUnlock: true)
         )
         XCTAssertFalse(engine.canEnter(stage: .cellar))
@@ -190,7 +190,7 @@ final class CellarChapterTests: XCTestCase {
         let engine = TestHelp.engine(
             at: .towerBelfry,
             stage: .clocktower,
-            cleared: [.attic, .greenhouse, .clocktower],
+            cleared: [.attic, .greenhouse, .clocktower, .postOffice, .moonStudy],
             entitlements: .full
         )
         XCTAssertTrue(engine.canEnter(stage: .cellar))
@@ -231,7 +231,7 @@ final class CellarChapterTests: XCTestCase {
         XCTAssertTrue(engine.state.clearedStages.contains(.cellar))
         XCTAssertEqual(engine.state.stage, .cellar)
         XCTAssertEqual(engine.state.room, .cellarVault)
-        XCTAssertEqual(engine.state.clearedStages.count, 4)
+        XCTAssertEqual(engine.state.clearedStages.count, 6, "본편 5장면 + 보너스 지하실")
         XCTAssertTrue(engine.state.solvedPuzzles.contains(.cellarBoat))
         XCTAssertTrue(engine.state.solvedPuzzles.contains(.cellarVaultCode))
         XCTAssertFalse(engine.state.inventory.contains(.vaultKey))
