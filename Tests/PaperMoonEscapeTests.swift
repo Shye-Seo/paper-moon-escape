@@ -233,7 +233,7 @@ final class PaperMoonEscapeIntegrationTests: XCTestCase {
                 _ = engine.tap(.curtain)
                 for spot in engine.visibleSearches() {
                     search(engine, spot.id)
-                    if let collectible = spot.rewardCollectible {
+                    if let collectible = spot.rewardCollectible, collectible.kind == .crane {
                         collected.insert(collectible)
                     }
                 }
